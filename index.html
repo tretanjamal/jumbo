@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jumbo Game Center - UPTD SMPN 2 Robatal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@500;700&display=swap');
+        body {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .title-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Custom Keyframe Animations */
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-bounce-slow {
+            animation: bounce-slow 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 min-h-screen flex flex-col justify-between text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm border-b border-indigo-100 sticky top-0 z-40 transition-all">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+            <button id="btn-back-to-menu" class="hidden flex items-center space-x-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-150 px-3 py-2 rounded-xl transition-all">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Menu Utama</span>
+            </button>
+            
+            <div id="header-logo" class="flex items-center space-x-3 mx-auto md:mx-0">
+                <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-md shadow-indigo-250">
+                    <i data-lucide="gamepad-2" class="w-6 h-6 animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="title-font text-xl font-bold text-indigo-900 tracking-wide">JUMBO GAME CENTER</h1>
+                    <p class="text-[10px] text-indigo-600 font-bold tracking-wider">UPTD SMPN 2 ROBATAL</p>
+                </div>
+            </div>
+
+            <!-- Score / Progress Widget (Kondisional) -->
+            <div id="progress-header" class="hidden text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-lg border border-indigo-100">
+                Soal <span id="current-question-num">1</span> / 10
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow flex items-center justify-center p-4">
+        <div class="max-w-3xl w-full">
+
+            <!-- ============================================= -->
+            <!-- 1. HUB / PORTAL MENU UTAMA                   -->
+            <!-- ============================================= -->
+            <div id="main-portal" class="space-y-8 py-4">
+                <div class="text-center space-y-3">
+                    <div class="inline-flex bg-indigo-100 text-indigo-600 p-4 rounded-full animate-bounce-slow">
+                        <i data-lucide="sparkles" class="w-12 h-12"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <h2 class="title-font text-3xl sm:text-4xl font-extrabold text-indigo-950">Ayo Bermain & Belajar!</h2>
+                        <p class="text-slate-500 text-sm sm:text-base max-w-md mx-auto">
+                            Pilih petualangan serumu hari ini bersama Don dan kawan-kawan dari film animasi <span class="font-bold text-indigo-600">Jumbo</span>!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Grid Menu Pilihan Game -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Game 1 Card -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-lg shadow-indigo-100/40 hover:shadow-indigo-200/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                                <i data-lucide="help-circle" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="title-font text-lg font-bold text-slate-850">Kuis Cerita Jumbo</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Jawab 10 pertanyaan mudah seputar alur cerita film untuk melatih ingatanmu.
+                            </p>
+                        </div>
+                        <button onclick="switchGame('quiz')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm py-3 px-4 rounded-xl transition-colors flex items-center justify-center space-x-1">
+                            <span>Main Kuis</span>
+                            <i data-lucide="play" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Game 2 Card -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-lg shadow-indigo-100/40 hover:shadow-indigo-200/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center">
+                                <i data-lucide="bike" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="title-font text-lg font-bold text-slate-850">Sepeda Impian Don</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Bantu Don naik sepeda menangkap Buku Dongeng dan Bintang sambil menghindari Awan Bully!
+                            </p>
+                        </div>
+                        <button onclick="switchGame('catching')" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-bold text-sm py-3 px-4 rounded-xl transition-colors flex items-center justify-center space-x-1">
+                            <span>Main Sepeda</span>
+                            <i data-lucide="play" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Game 3 Card -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-lg shadow-indigo-100/40 hover:shadow-indigo-200/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                                <i data-lucide="whole-word" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="title-font text-lg font-bold text-slate-850">Susun Kata Bijak</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Susun kumpulan huruf acak menjadi kata kunci penting tentang nilai persahabatan di film.
+                            </p>
+                        </div>
+                        <button onclick="switchGame('scramble')" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm py-3 px-4 rounded-xl transition-colors flex items-center justify-center space-x-1">
+                            <span>Susun Kata</span>
+                            <i data-lucide="play" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ============================================= -->
+            <!-- 2. SCREEN GAME 1: KUIS INTERAKTIF            -->
+            <!-- ============================================= -->
+            <div id="game-quiz" class="hidden bg-white rounded-3xl shadow-xl border border-indigo-50 overflow-hidden transition-all duration-300">
+                <div class="h-2 w-full bg-slate-100">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-pink-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="p-6 sm:p-8 md:p-10 space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="inline-block bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-indigo-100">Kisah Film Jumbo</span>
+                            <button id="btn-quiz-hint" class="flex items-center space-x-1.5 text-xs font-bold text-amber-600 hover:text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-lg">
+                                <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                                <span>Butuh Petunjuk?</span>
+                            </button>
+                        </div>
+                        <div id="quiz-hint-box" class="hidden bg-amber-50 border border-amber-200 text-amber-950 p-4 rounded-xl text-sm flex items-start space-x-2">
+                            <i data-lucide="info" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+                            <span id="quiz-hint-text"></span>
+                        </div>
+                        <h3 id="quiz-question-text" class="title-font text-lg sm:text-xl md:text-2xl font-bold text-slate-800 leading-snug">Memuat pertanyaan...</h3>
+                    </div>
+                    <div id="quiz-options-container" class="grid grid-cols-1 gap-3 sm:gap-4"></div>
+                    <div id="quiz-feedback-box" class="hidden rounded-2xl p-5 border transition-all">
+                        <div class="flex items-start space-x-3">
+                            <div id="quiz-feedback-icon-container" class="p-2 rounded-xl text-white shrink-0 mt-0.5"><i id="quiz-feedback-icon" class="w-6 h-6"></i></div>
+                            <div class="space-y-1">
+                                <h4 id="quiz-feedback-title" class="font-extrabold text-lg">Benar / Salah</h4>
+                                <p id="quiz-feedback-explanation" class="text-sm leading-relaxed text-slate-600"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-end pt-2">
+                        <button id="btn-quiz-next" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-md flex items-center justify-center space-x-2">
+                            <span id="btn-quiz-next-text">Lanjut</span>
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================= -->
+            <!-- 3. SCREEN GAME 2: SEPEDA IMPIAN DON          -->
+            <!-- ============================================= -->
+            <div id="game-catching" class="hidden bg-white rounded-3xl shadow-xl border border-pink-50 overflow-hidden p-4 sm:p-6 space-y-4">
+                <div class="flex justify-between items-center bg-pink-50/50 border border-pink-100 rounded-2xl px-4 py-3">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-xs font-bold text-slate-500 uppercase">Skor: <span id="catch-score" class="text-lg font-extrabold text-pink-600">0</span></div>
+                        <div class="text-xs font-bold text-slate-500 uppercase">Nyawa: <span id="catch-lives" class="text-lg font-extrabold text-rose-500">❤️❤️❤️</span></div>
+                    </div>
+                    <button id="btn-catch-pause" class="text-xs font-bold text-slate-500 bg-white hover:bg-slate-100 border px-3 py-1.5 rounded-lg">Ulangi</button>
+                </div>
+
+                <!-- Canvas Area -->
+                <div class="relative w-full aspect-[4/3] bg-gradient-to-b from-sky-200 via-sky-150 to-emerald-100 rounded-2xl border-4 border-slate-100 overflow-hidden">
+                    <canvas id="catching-canvas" class="w-full h-full block"></canvas>
+                    
+                    <!-- Game Over Overlay -->
+                    <div id="catch-over-screen" class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm hidden flex flex-col items-center justify-center text-white p-6 text-center space-y-4">
+                        <div class="bg-pink-500 p-3 rounded-full animate-bounce"><i data-lucide="trophy" class="w-10 h-10"></i></div>
+                        <h4 class="title-font text-2xl font-black">Permainan Selesai!</h4>
+                        <p class="text-sm text-slate-300">Bagus sekali! Kamu telah membantu Don bersepeda sejauh mungkin.</p>
+                        <p class="text-lg font-bold">Skor Akhirmu: <span id="catch-final-score" class="text-2xl text-pink-400">0</span></p>
+                        <button onclick="startCatchGame()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2.5 px-6 rounded-xl transition-all">Main Lagi</button>
+                    </div>
+
+                    <!-- Start Game Overlay -->
+                    <div id="catch-start-screen" class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm flex flex-col items-center justify-center text-white p-6 text-center space-y-4">
+                        <div class="bg-pink-500 p-4 rounded-full"><i data-lucide="bike" class="w-8 h-8"></i></div>
+                        <h4 class="title-font text-xl font-bold">Ayo Bantu Don!</h4>
+                        <p class="text-xs text-slate-300 max-w-sm">Gunakan tombol arah kiri/kanan di layar (atau keyboard komputer) untuk menangkap <span class="text-pink-300 font-bold">Buku Dongeng (+10)</span> & <span class="text-amber-300 font-bold">Bintang (+5)</span>, dan hindari <span class="text-rose-400 font-bold">Awan Bully (-1 Nyawa)</span>!</p>
+                        <button onclick="startCatchGame()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2.5 px-6 rounded-xl transition-all">Mulai Bersepeda</button>
+                    </div>
+                </div>
+
+                <!-- Mobile On-Screen Controls -->
+                <div class="grid grid-cols-2 gap-4 max-w-md mx-auto pt-2">
+                    <button id="btn-catch-left" class="bg-slate-100 active:bg-slate-200 border-2 border-slate-200 text-slate-700 py-4 rounded-2xl flex items-center justify-center select-none"><i data-lucide="arrow-left" class="w-8 h-8"></i></button>
+                    <button id="btn-catch-right" class="bg-slate-100 active:bg-slate-200 border-2 border-slate-200 text-slate-700 py-4 rounded-2xl flex items-center justify-center select-none"><i data-lucide="arrow-right" class="w-8 h-8"></i></button>
+                </div>
+            </div>
+
+            <!-- ============================================= -->
+            <!-- 4. SCREEN GAME 4: SUSUN KATA                 -->
+            <!-- ============================================= -->
+            <div id="game-scramble" class="hidden bg-white rounded-3xl shadow-xl border border-amber-50 p-6 sm:p-10 space-y-6">
+                <div class="text-center space-y-2">
+                    <span class="inline-block bg-amber-50 text-amber-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-amber-100">Susun Kata Persahabatan</span>
+                    <h3 class="title-font text-xl sm:text-2xl font-bold text-slate-800">Uji Pengetahuan Katamu!</h3>
+                    <p class="text-xs text-slate-400">Susunlah huruf-huruf acak di bawah ini menjadi kata yang tepat berdasarkan petunjuk.</p>
+                </div>
+
+                <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-4 sm:p-6 space-y-4 max-w-md mx-auto">
+                    <div class="flex items-center space-x-2 text-amber-900 font-bold text-sm">
+                        <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500 shrink-0"></i>
+                        <span>Petunjuk Soal:</span>
+                    </div>
+                    <p id="scramble-hint" class="text-sm text-slate-700 leading-relaxed font-semibold">Memuat petunjuk...</p>
+                    
+                    <!-- Container Huruf Acak -->
+                    <div id="scramble-letters" class="flex flex-wrap justify-center gap-2 py-3"></div>
+
+                    <!-- Container Jawaban Sementara -->
+                    <div class="space-y-1.5">
+                        <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Hasil Susunanmu:</div>
+                        <div id="scramble-answer-display" class="bg-white border-2 border-amber-200 rounded-xl p-3 min-h-[50px] flex flex-wrap justify-center items-center gap-2 text-lg font-black text-amber-600 uppercase tracking-widest"></div>
+                    </div>
+
+                    <div class="flex justify-between gap-2 pt-2">
+                        <button onclick="resetCurrentScramble()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs py-2 px-4 rounded-xl flex items-center space-x-1"><i data-lucide="rotate-ccw" class="w-4 h-4"></i><span>Hapus</span></button>
+                        <button onclick="checkScrambleAnswer()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs py-2 px-5 rounded-xl flex items-center space-x-1"><span>Periksa</span><i data-lucide="check" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+
+                <!-- Scramble Result Overlay / Message -->
+                <div id="scramble-result-box" class="hidden rounded-2xl p-4 border max-w-md mx-auto animate-scaleIn">
+                    <p id="scramble-result-text" class="text-sm font-bold text-center"></p>
+                </div>
+
+                <!-- Navigation -->
+                <div class="flex justify-between items-center max-w-md mx-auto pt-4 border-t border-slate-100">
+                    <span class="text-xs text-slate-400 font-bold">Kata <span id="scramble-current-num">1</span> dari 5</span>
+                    <button id="btn-scramble-next" class="hidden bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl flex items-center space-x-1.5">
+                        <span>Kata Berikutnya</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ============================================= -->
+            <!-- 5. SCREEN SCORE REPORT (Shared for Quiz/Games)-->
+            <!-- ============================================= -->
+            <div id="score-screen" class="hidden bg-white rounded-3xl shadow-xl border border-indigo-50 p-6 sm:p-10 text-center space-y-8 animate-fadeIn">
+                <div class="space-y-4">
+                    <div id="score-badge-container" class="inline-flex p-5 rounded-full"><i id="score-badge-icon" class="w-16 h-16"></i></div>
+                    <div class="space-y-1">
+                        <h2 class="title-font text-3xl font-extrabold text-indigo-950">Hasil Kuis Kamu</h2>
+                        <p class="text-slate-500 text-sm">Film Animasi Jumbo - UPTD SMPN 2 Robatal</p>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50/50 rounded-2xl py-6 px-4 border border-indigo-100/50 max-w-sm mx-auto flex justify-around items-center">
+                    <div class="text-center">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Skor Akhir</p>
+                        <p id="score-final" class="title-font text-5xl font-black text-indigo-600 mt-1">100</p>
+                    </div>
+                    <div class="h-10 w-px bg-indigo-100"></div>
+                    <div class="text-center">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Jawaban Benar</p>
+                        <p id="score-correct-count" class="title-font text-3xl font-black text-emerald-500 mt-1">10 <span class="text-sm font-normal text-slate-400">/ 10</span></p>
+                    </div>
+                </div>
+
+                <div class="space-y-2 max-w-md mx-auto">
+                    <p id="score-greeting" class="text-base font-bold text-indigo-950"></p>
+                    <p id="score-message" class="text-sm text-slate-500 leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                    <button id="btn-restart" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3.5 rounded-xl transition-all flex items-center justify-center space-x-2">
+                        <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                        <span>Coba Lagi</span>
+                    </button>
+                    <button id="btn-share" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-md transform hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center space-x-2">
+                        <i data-lucide="share-2" class="w-5 h-5"></i>
+                        <span>Salin Hasil Nilai</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/40 border-t border-indigo-50/50 py-4 text-center text-xs text-slate-400 space-y-1">
+        <p class="font-semibold text-slate-500">Copyright © 2026 Creator Credit: Tretan Jamal</p>
+        <p>UPTD SMPN 2 Robatal • All Rights Reserved</p>
+    </footer>
+
+    <!-- JS Logic -->
+    <script>
+        // =============================================
+        // KUIS DATA
+        // =============================================
+        const quizData = [
+            {
+                question: "Siapakah nama anak laki-laki penyayang yang menjadi tokoh utama dalam film \"Jumbo\"?",
+                options: ["Don", "Atta", "Acil", "Kiko"],
+                correctIndex: 0,
+                hint: "Namanya sangat singkat, terdiri dari 3 huruf dan dia adalah pemilik buku dongeng berharga peninggalan orang tuanya.",
+                explanations: [
+                    "Benar sekali! Don adalah tokoh utama dalam film ini yang sangat menyayangi keluarganya dan menyukai dunia dongeng.",
+                    "Kurang tepat. Atta adalah anak yang sering mengganggu Don dan mencuri bukunya.",
+                    "Kurang tepat. Acil adalah kakak laki-laki Atta yang suka ikut merundung Don.",
+                    "Kurang tepat. Tokoh Kiko tidak ada di dalam film animasi Jumbo."
+                ]
+            },
+            {
+                question: "Don tinggal dan dirawat dengan penuh kasih sayang di Kampung Seruni oleh...",
+                options: ["Neneknya (Oma)", "Pamannya", "Ibunya sendiri", "Kakak perempuannya"],
+                correctIndex: 0,
+                hint: "Dia adalah sosok orang tua penyabar yang membesarkan Don setelah ayah dan ibu Don tiada.",
+                explanations: [
+                    "Benar! Don dibesarkan oleh Oma (neneknya) yang selalu mendukung dan menyayangi Don dengan sabar.",
+                    "Kurang tepat. Don tidak tinggal bersama paman di Kampung Seruni.",
+                    "Salah. Kedua orang tua Don diceritakan sudah tiada, sehingga ia dirawat oleh neneknya.",
+                    "Salah. Don adalah anak tunggal dan tidak memiliki kakak perempuan."
+                ]
+            },
+            {
+                question: "Apa hobi atau kegiatan seru yang sangat sering dilakukan Don bersama kedua sahabatnya di sore hari?",
+                options: ["Bermain sepeda keliling kampung", "Bermain video game di kamar", "Memancing ikan di sungai besar", "Bermain sepak bola di lapangan"],
+                correctIndex: 0,
+                hint: "Mereka bertiga memiliki sepeda modifikasi yang keren dan sering dikendarai bersama-sama.",
+                explanations: [
+                    "Tepat sekali! Don dan sahabatnya sangat suka bersepeda keliling Kampung Seruni yang indah.",
+                    "Kurang tepat. Cerita film lebih banyak menggambarkan keasrian luar ruangan daripada bermain game di dalam kamar.",
+                    "Kurang tepat. Memancing bukanlah kegiatan utama petualangan Don dan kawan-kawan.",
+                    "Kurang tepat. Meskipun seru, bermain sepak bola bukanlah hobi ikonik Don di film ini."
+                ]
+            },
+            {
+                question: "Benda berharga apa milik Don yang diambil paksa (dicuri) oleh Atta karena merasa iri?",
+                options: ["Buku dongeng peninggalan orang tuanya", "Sepeda hias kesayangannya", "Mainan robot terbang miliknya", "Topi merah kesayangan Don"],
+                correctIndex: 0,
+                hint: "Benda ini berisi kumpulan cerita indah yang biasa dibacakan oleh ayah dan ibu Don sebelum tidur.",
+                explanations: [
+                    "Luar biasa, jawabanmu benar! Buku dongeng peninggalan orang tua Don diambil oleh Atta yang merasa iri dengan Don.",
+                    "Kurang tepat. Sepeda Don tidak diambil oleh Atta.",
+                    "Salah. Benda berharga itu bukanlah robot mainan.",
+                    "Salah. Don sangat menjaga buku dongengnya, bukan sebuah topi."
+                ]
+            },
+            {
+                question: "Siapa nama dua sahabat setia Don yang selalu menemani dan mendukungnya dalam keadaan suka maupun duka?",
+                options: ["Nurman dan Mae", "Nussa dan Rarra", "Adit dan Sopo", "Upin dan Ipin"],
+                correctIndex: 0,
+                hint: "Satu anak laki-laki lucu bertubuh gemuk dan satu lagi anak perempuan yang sangat pintar dan berani.",
+                explanations: [
+                    "Tepat sekali! Nurman dan Mae adalah sahabat sejati Don sejak kecil yang selalu membantunya.",
+                    "Salah. Nussa dan Rarra adalah karakter dari film animasi lain.",
+                    "Salah. Adit dan Sopo berasal dari serial animasi lokal lain.",
+                    "Salah. Upin dan Ipin adalah karakter animasi asal Malaysia."
+                ]
+            },
+            {
+                question: "Apa perilaku buruk yang dilakukan oleh Atta dan Acil kepada Don di awal cerita yang membuatnya merasa sedih?",
+                options: ["Melakukan perundungan (bullying) dan mengejek Don", "Mengajak Don belajar kelompok bersama", "Membantu Don memperbaiki sepedanya yang rusak", "Memberikan hadiah ulang tahun untuk Don"],
+                correctIndex: 0,
+                hint: "Perilaku buruk ini adalah tema utama yang ingin diberantas oleh film Jumbo.",
+                explanations: [
+                    "Benar sekali! Atta dan Acil sering mengolok-olok mimpi Don dan merundungnya (bullying), yang membuat Don sangat sedih.",
+                    "Salah. Mereka bersikap jahat di awal cerita dan tidak mengajak Don belajar bersama.",
+                    "Salah. Mereka merusak kenyamanan Don, bukan membantunya.",
+                    "Salah. Mereka tidak memberikan hadiah, melainkan mengambil buku kesayangan Don."
+                ]
+            },
+            {
+                question: "Siapakah Meri, karakter baru yang ditemui Don dan teman-temannya di tengah petualangan?",
+                options: ["Anak perempuan misterius dari dunia lain", "Guru baru di sekolah Don", "Sepupu perempuan Don yang datang berkunjung", "Penjual balon di taman bermain"],
+                correctIndex: 0,
+                hint: "Dia tiba-tiba muncul dan membutuhkan bantuan Don untuk menyelesaikan masalah yang terjadi di dunianya.",
+                explanations: [
+                    "Tepat sekali! Meri adalah anak perempuan misterius yang datang menyeberang dari dunia lain ke dunia Don.",
+                    "Salah. Meri seumuran dengan Don, bukan seorang guru.",
+                    "Salah. Meri bukanlah sepupu Don melainkan teman baru dari dunia fantasi.",
+                    "Salah. Meri tersesat dan butuh bantuan, dia bukan penjual balon."
+                ]
+            },
+            {
+                question: "Apakah tujuan utama kedatangan Meri sehingga ia meminta bantuan kepada Don dan sahabat-sahabatnya?",
+                options: ["Untuk mencari kedua orang tuanya yang hilang", "Untuk belajar matematika bersama Don", "Untuk membeli sepeda baru di Kampung Seruni", "Untuk meminjam buku dongeng milik Don"],
+                correctIndex: 0,
+                hint: "Meri sangat merindukan keluarganya yang tiba-tiba lenyap di dunianya.",
+                explanations: [
+                    "Benar sekali! Meri meminta bantuan Don untuk mencari ayah dan ibunya yang hilang secara misterius.",
+                    "Salah. Masalah Meri jauh lebih besar daripada sekadar belajar matematika.",
+                    "Salah. Meri datang bukan untuk membeli sepeda.",
+                    "Salah. Meri tidak mengetahui tentang buku dongeng Don saat pertama kali datang."
+                ]
+            },
+            {
+                question: "Alat transportasi apa yang digunakan oleh Don dan teman-temannya untuk melakukan petualangan menyelamatkan orang tua Meri?",
+                options: ["Sepeda kayuh modifikasi mereka", "Mobil sport merah yang cepat", "Pesawat terbang bertenaga mesin", "Kereta api bawah tanah"],
+                correctIndex: 0,
+                hint: "Mereka mengendarai kendaraan roda dua ini bersama-sama dengan sangat kompak.",
+                explanations: [
+                    "Luar biasa! Berbekal sepeda kayuh modifikasi yang mereka miliki, mereka berani memulai petualangan hebat ini.",
+                    "Salah. Anak-anak seumur Don belum bisa menyetir mobil sport.",
+                    "Salah. Mereka tidak menggunakan pesawat terbang.",
+                    "Salah. Tidak ada jalur kereta api bawah tanah dalam petualangan seru mereka."
+                ]
+            },
+            {
+                question: "Pesan moral paling penting apa yang ingin disampaikan oleh film \"Jumbo\" kepada kita semua?",
+                options: ["Persahabatan itu indah dan kita harus menghentikan perundungan (bullying)", "Kita harus selalu menang saat bermain video game", "Kita tidak boleh meminjamkan barang kepada orang lain", "Kita tidak perlu mendengarkan nasihat dari nenek kita"],
+                correctIndex: 0,
+                hint: "Pesan ini mengajarkan kita untuk saling menyayangi, menghargai sesama teman, dan tidak saling menyakiti.",
+                explanations: [
+                    "Sangat setuju! Film Jumbo mengajarkan bahwa persahabatan sangat berharga dan kita wajib menjauhi serta menghentikan perilaku bully (perundungan).",
+                    "Salah. Bermain video game bukanlah fokus pesan moral film ini.",
+                    "Salah. Film ini justru mengajarkan indahnya berbagi dan tolong-menolong.",
+                    "Salah. Kita justru harus selalu patuh dan menyayangi orang tua atau nenek yang merawat kita."
+                ]
+            }
+        ];
+
+        // =============================================
+        // SCRAMBLE GAME DATA
+        // =============================================
+        const scrambleData = [
+            { word: "DON", hint: "Nama tokoh utama anak laki-laki yang memiliki buku dongeng berharga." },
+            { word: "SERUNI", hint: "Nama kampung tempat tinggal Don dan teman-temannya yang asri." },
+            { word: "MERI", hint: "Anak perempuan misterius dari dunia lain yang minta tolong kepada Don." },
+            { word: "SAHABAT", hint: "Hubungan Don, Nurman, dan Mae yang sangat erat dalam suka dan duka." },
+            { word: "BULLYING", hint: "Perilaku merundung atau mengejek teman yang harus dihentikan di sekolah." }
+        ];
+
+        // State Global Aplikasi
+        let activeGame = 'menu'; // 'menu', 'quiz', 'catching', 'scramble'
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let quizHasAnswered = false;
+
+        // State Susun Kata (Scramble)
+        let scrambleIndex = 0;
+        let scrambleCurrentAnswer = [];
+        let scrambleTargetWord = "";
+
+        // DOM Elements Global
+        const mainPortal = document.getElementById('main-portal');
+        const gameQuiz = document.getElementById('game-quiz');
+        const gameCatching = document.getElementById('game-catching');
+        const gameScramble = document.getElementById('game-scramble');
+        const btnBackToMenu = document.getElementById('btn-back-to-menu');
+        const scoreScreen = document.getElementById('score-screen');
+
+        // Fungsi Tukar Permainan (Router Sederhana)
+        function switchGame(target) {
+            activeGame = target;
+            
+            // Sembunyikan semua layar
+            mainPortal.classList.add('hidden');
+            gameQuiz.classList.add('hidden');
+            gameCatching.classList.add('hidden');
+            gameScramble.classList.add('hidden');
+            scoreScreen.classList.add('hidden');
+            
+            if (target === 'menu') {
+                mainPortal.classList.remove('hidden');
+                btnBackToMenu.classList.add('hidden');
+                document.getElementById('header-logo').classList.remove('md:mx-0');
+                document.getElementById('header-logo').classList.add('mx-auto');
+                document.getElementById('progress-header').classList.add('hidden');
+                stopCatchGame();
+            } else {
+                btnBackToMenu.classList.remove('hidden');
+                document.getElementById('header-logo').classList.remove('mx-auto');
+                document.getElementById('header-logo').classList.add('md:mx-0');
+                
+                if (target === 'quiz') {
+                    gameQuiz.classList.remove('hidden');
+                    document.getElementById('progress-header').classList.remove('hidden');
+                    startQuizGame();
+                } else if (target === 'catching') {
+                    gameCatching.classList.remove('hidden');
+                    initCatchingLayout();
+                } else if (target === 'scramble') {
+                    gameScramble.classList.remove('hidden');
+                    startScrambleGame();
+                }
+            }
+            lucide.createIcons();
+        }
+
+        btnBackToMenu.addEventListener('click', () => switchGame('menu'));
+
+        // =============================================
+        // LOGIC KUIS JUMBO (GAME 1)
+        // =============================================
+        const btnQuizHint = document.getElementById('btn-quiz-hint');
+        const quizHintBox = document.getElementById('quiz-hint-box');
+        const quizHintText = document.getElementById('quiz-hint-text');
+        const quizQuestionText = document.getElementById('quiz-question-text');
+        const quizOptionsContainer = document.getElementById('quiz-options-container');
+        const quizFeedbackBox = document.getElementById('quiz-feedback-box');
+        const quizFeedbackIconContainer = document.getElementById('quiz-feedback-icon-container');
+        const quizFeedbackIcon = document.getElementById('quiz-feedback-icon');
+        const quizFeedbackTitle = document.getElementById('quiz-feedback-title');
+        const quizFeedbackExplanation = document.getElementById('quiz-feedback-explanation');
+        const btnQuizNext = document.getElementById('btn-quiz-next');
+        const btnQuizNextText = document.getElementById('btn-quiz-next-text');
+
+        btnQuizHint.addEventListener('click', toggleQuizHint);
+        btnQuizNext.addEventListener('click', handleQuizNext);
+
+        function startQuizGame() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            quizHasAnswered = false;
+            quizHintBox.classList.add('hidden');
+            quizFeedbackBox.classList.add('hidden');
+            btnQuizNext.classList.add('hidden');
+
+            const q = quizData[currentQuizIndex];
+            quizQuestionText.textContent = q.question;
+            quizHintText.textContent = q.hint;
+
+            // Indikator Progress
+            document.getElementById('current-question-num').textContent = currentQuizIndex + 1;
+            const percentage = (currentQuizIndex / quizData.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${percentage}%`;
+
+            // Reset tombol petunjuk
+            btnQuizHint.innerHTML = `<i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i><span>Petunjuk</span>`;
+            lucide.createIcons();
+
+            // Render opsi
+            quizOptionsContainer.innerHTML = '';
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-indigo-200 hover:bg-indigo-50/25 transition-all flex items-center justify-between group focus:outline-none`;
+                btn.innerHTML = `
+                    <div class="flex items-center space-x-3 pr-2">
+                        <span class="w-8 h-8 rounded-lg bg-slate-50 text-slate-500 font-bold flex items-center justify-center border border-slate-100 group-hover:bg-indigo-100 group-hover:text-indigo-600 transition-all text-sm shrink-0">
+                            ${String.fromCharCode(65 + index)}
+                        </span>
+                        <span class="font-medium text-slate-700 leading-snug">${option}</span>
+                    </div>
+                    <div class="w-5 h-5 rounded-full border border-slate-200 shrink-0 flex items-center justify-center transition-all bg-white" id="quiz-indicator-${index}"></div>
+                `;
+                btn.addEventListener('click', () => selectQuizOption(index));
+                quizOptionsContainer.appendChild(btn);
+            });
+            lucide.createIcons();
+        }
+
+        function toggleQuizHint() {
+            if (quizHintBox.classList.contains('hidden')) {
+                quizHintBox.classList.remove('hidden');
+                btnQuizHint.innerHTML = `<i data-lucide="lightbulb-off" class="w-4 h-4 text-slate-500"></i><span>Sembunyikan Petunjuk</span>`;
+            } else {
+                quizHintBox.classList.add('hidden');
+                btnQuizHint.innerHTML = `<i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i><span>Petunjuk</span>`;
+            }
+            lucide.createIcons();
+        }
+
+        function selectQuizOption(index) {
+            if (quizHasAnswered) return;
+            quizHasAnswered = true;
+
+            const q = quizData[currentQuizIndex];
+            const isCorrect = (index === q.correctIndex);
+
+            if (isCorrect) {
+                quizScore++;
+                playSynthBeep(true);
+            } else {
+                playSynthBeep(false);
+            }
+
+            const buttons = quizOptionsContainer.querySelectorAll('button');
+            buttons.forEach((btn, idx) => {
+                const indicator = btn.querySelector(`#quiz-indicator-${idx}`);
+                btn.classList.remove('hover:border-indigo-200', 'hover:bg-indigo-50/25');
+                btn.disabled = true;
+
+                if (idx === q.correctIndex) {
+                    btn.classList.add('border-emerald-200', 'bg-emerald-50/60');
+                    indicator.className = "w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 border-none animate-scaleIn";
+                    indicator.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i>';
+                } else if (idx === index) {
+                    btn.classList.add('border-rose-200', 'bg-rose-50/60');
+                    indicator.className = "w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center shrink-0 border-none animate-scaleIn";
+                    indicator.innerHTML = '<i data-lucide="x" class="w-4 h-4"></i>';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Tampilkan feedback box
+            quizFeedbackBox.classList.remove('hidden');
+            if (isCorrect) {
+                quizFeedbackBox.className = "rounded-2xl p-5 border border-emerald-100 bg-emerald-50/30 animate-fadeIn";
+                quizFeedbackIconContainer.className = "p-2 rounded-xl bg-emerald-500 text-white shrink-0 mt-0.5";
+                quizFeedbackIcon.setAttribute('data-lucide', 'thumbs-up');
+                quizFeedbackTitle.className = "font-extrabold text-lg text-emerald-900";
+                quizFeedbackTitle.textContent = "Benar! Bagus Sekali!";
+            } else {
+                quizFeedbackBox.className = "rounded-2xl p-5 border border-rose-100 bg-rose-50/30 animate-fadeIn";
+                quizFeedbackIconContainer.className = "p-2 rounded-xl bg-rose-500 text-white shrink-0 mt-0.5";
+                quizFeedbackIcon.setAttribute('data-lucide', 'alert-circle');
+                quizFeedbackTitle.className = "font-extrabold text-lg text-rose-900";
+                quizFeedbackTitle.textContent = "Kurang Tepat, Jangan Menyerah!";
+            }
+            quizFeedbackExplanation.textContent = q.explanations[index];
+
+            if (currentQuizIndex === quizData.length - 1) {
+                btnQuizNextText.textContent = "Lihat Nilai Akhir";
+            } else {
+                btnQuizNextText.textContent = "Pertanyaan Selanjutnya";
+            }
+            btnQuizNext.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function handleQuizNext() {
+            if (currentQuizIndex < quizData.length - 1) {
+                currentQuizIndex++;
+                loadQuizQuestion();
+            } else {
+                showFinalResults('quiz', quizScore, quizData.length);
+            }
+        }
+
+        // =============================================
+        // LOGIC SEPEDA IMPIAN DON (GAME 2 - CATCHING)
+        // =============================================
+        const canvas = document.getElementById('catching-canvas');
+        const ctx = canvas.getContext('2d');
+        const catchScoreEl = document.getElementById('catch-score');
+        const catchLivesEl = document.getElementById('catch-lives');
+        const catchOverScreen = document.getElementById('catch-over-screen');
+        const catchStartScreen = document.getElementById('catch-start-screen');
+        const btnCatchLeft = document.getElementById('btn-catch-left');
+        const btnCatchRight = document.getElementById('btn-catch-right');
+
+        let animationFrameId;
+        let catchScore = 0;
+        let catchLives = 3;
+        let catchGameActive = false;
+
+        // Objek Game
+        const player = {
+            x: 150,
+            y: 0, // Dihitung dinamis berdasar canvas height
+            width: 50,
+            height: 40,
+            speed: 7,
+            movingLeft: false,
+            movingRight: false
+        };
+
+        let fallingItems = [];
+        let lastItemSpawnTime = 0;
+        const itemSpawnInterval = 1000; // spawn setiap 1 detik
+
+        function initCatchingLayout() {
+            stopCatchGame();
+            catchStartScreen.classList.remove('hidden');
+            catchOverScreen.classList.add('hidden');
+            resizeCanvas();
+        }
+
+        function resizeCanvas() {
+            // Berikan dimensi internal canvas agar tidak buram
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            player.y = canvas.height - player.height - 10;
+            player.x = canvas.width / 2 - player.width / 2;
+        }
+
+        window.addEventListener('resize', () => {
+            if (activeGame === 'catching') {
+                resizeCanvas();
+            }
+        });
+
+        // Kontrol Keyboard untuk Sepeda
+        window.addEventListener('keydown', (e) => {
+            if (activeGame !== 'catching') return;
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+                player.movingLeft = true;
+            }
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+                player.movingRight = true;
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') player.movingLeft = false;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') player.movingRight = false;
+        });
+
+        // Kontrol Mobile Sentuh
+        btnCatchLeft.addEventListener('touchstart', (e) => { e.preventDefault(); player.movingLeft = true; });
+        btnCatchLeft.addEventListener('touchend', (e) => { e.preventDefault(); player.movingLeft = false; });
+        btnCatchLeft.addEventListener('mousedown', () => player.movingLeft = true);
+        btnCatchLeft.addEventListener('mouseup', () => player.movingLeft = false);
+
+        btnCatchRight.addEventListener('touchstart', (e) => { e.preventDefault(); player.movingRight = true; });
+        btnCatchRight.addEventListener('touchend', (e) => { e.preventDefault(); player.movingRight = false; });
+        btnCatchRight.addEventListener('mousedown', () => player.movingRight = true);
+        btnCatchRight.addEventListener('mouseup', () => player.movingRight = false);
+
+        document.getElementById('btn-catch-pause').addEventListener('click', startCatchGame);
+
+        function startCatchGame() {
+            catchStartScreen.classList.add('hidden');
+            catchOverScreen.classList.add('hidden');
+            resizeCanvas();
+
+            catchScore = 0;
+            catchLives = 3;
+            fallingItems = [];
+            lastItemSpawnTime = 0;
+            catchGameActive = true;
+
+            catchScoreEl.textContent = catchScore;
+            updateLivesUI();
+
+            // Mulai Loop Game
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            gameLoop();
+        }
+
+        function stopCatchGame() {
+            catchGameActive = false;
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        }
+
+        function updateLivesUI() {
+            let hearts = "";
+            for (let i = 0; i < catchLives; i++) {
+                hearts += "❤️";
+            }
+            catchLivesEl.textContent = hearts || "Kalah 😭";
+        }
+
+        // Loop Animasi Game Arkade
+        function gameLoop() {
+            if (!catchGameActive) return;
+
+            // 1. Bersihkan Canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Gunting Langit Gradient
+            let skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            skyGrad.addColorStop(0, '#bae6fd'); // Light Sky
+            skyGrad.addColorStop(0.7, '#e0f2fe');
+            skyGrad.addColorStop(1, '#a7f3d0'); // Emerald Grass
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Jalan Aspal / Rumput
+            ctx.fillStyle = '#1e293b'; // Slate Grey road
+            ctx.fillRect(0, canvas.height - 25, canvas.width, 25);
+            ctx.fillStyle = '#10b981'; // Green accent line
+            ctx.fillRect(0, canvas.height - 28, canvas.width, 3);
+
+            // 2. Pergerakan Sepeda Don
+            if (player.movingLeft && player.x > 0) {
+                player.x -= player.speed;
+            }
+            if (player.movingRight && player.x < canvas.width - player.width) {
+                player.x += player.speed;
+            }
+
+            // Gambar Sepeda Don (Menggunakan Bentuk Geometris Vektor Lucu & Emoji)
+            ctx.fillStyle = '#4f46e5'; // Indigo body
+            ctx.beginPath();
+            ctx.arc(player.x + 12, player.y + player.height - 8, 8, 0, Math.PI * 2); // Roda Kiri
+            ctx.arc(player.x + player.width - 12, player.y + player.height - 8, 8, 0, Math.PI * 2); // Roda Kanan
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+
+            // Rangka Sepeda & Stang
+            ctx.strokeStyle = '#ec4899'; // Pink frame
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(player.x + 12, player.y + player.height - 8);
+            ctx.lineTo(player.x + 25, player.y + player.height - 18);
+            ctx.lineTo(player.x + player.width - 12, player.y + player.height - 8);
+            ctx.moveTo(player.x + 25, player.y + player.height - 18);
+            ctx.lineTo(player.x + 22, player.y + player.height - 30); // Tiang Sadel
+            ctx.moveTo(player.x + 25, player.y + player.height - 18);
+            ctx.lineTo(player.x + player.width - 16, player.y + player.height - 32); // Tiang Depan
+            ctx.stroke();
+
+            // Gambar Karakter Don (Emoji Mengendarai Sepeda)
+            ctx.font = '24px Arial';
+            ctx.fillText('👦', player.x + 10, player.y + 15);
+
+            // 3. Spawning Falling Items
+            const now = Date.now();
+            if (now - lastItemSpawnTime > itemSpawnInterval) {
+                spawnItem();
+                lastItemSpawnTime = now;
+            }
+
+            // 4. Update & Draw Items
+            for (let i = fallingItems.length - 1; i >= 0; i--) {
+                let item = fallingItems[i];
+                item.y += item.speed;
+
+                // Hitung Tabrakan (Collision)
+                if (item.y + item.size >= player.y &&
+                    item.x + item.size >= player.x &&
+                    item.x <= player.x + player.width) {
+                    
+                    // Terjadi Tabrakan / Tangkapan
+                    if (item.type === 'book') {
+                        catchScore += 10;
+                        playSynthBeep(true);
+                    } else if (item.type === 'star') {
+                        catchScore += 5;
+                        playSynthBeep(true);
+                    } else if (item.type === 'bully') {
+                        catchLives--;
+                        playSynthBeep(false);
+                        updateLivesUI();
+                        if (catchLives <= 0) {
+                            gameOver();
+                        }
+                    }
+                    catchScoreEl.textContent = catchScore;
+                    fallingItems.splice(i, 1);
+                    continue;
+                }
+
+                // Keluar dari layar bawah
+                if (item.y > canvas.height) {
+                    fallingItems.splice(i, 1);
+                    continue;
+                }
+
+                // Gambar Item Jatuh (Menggunakan Emoji agar bersih, cepat & responsif)
+                ctx.font = `${item.size}px sans-serif`;
+                ctx.fillText(item.emoji, item.x, item.y);
+            }
+
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        function spawnItem() {
+            const types = [
+                { type: 'book', emoji: '📘', speed: 3.5, size: 26 },
+                { type: 'star', emoji: '⭐', speed: 4, size: 22 },
+                { type: 'bully', emoji: '☁️', speed: 3, size: 28 } // Bully dilambangkan awan gelap
+            ];
+
+            // Acak jenis yang muncul
+            const randType = types[Math.floor(Math.random() * types.length)];
+            const randX = Math.random() * (canvas.width - 30);
+
+            fallingItems.push({
+                type: randType.type,
+                emoji: randType.emoji,
+                x: randX,
+                y: -30,
+                speed: randType.speed + (catchScore * 0.05), // Kecepatan meningkat perlahan seiring naiknya skor
+                size: randType.size
+            });
+        }
+
+        function gameOver() {
+            stopCatchGame();
+            document.getElementById('catch-final-score').textContent = catchScore;
+            catchOverScreen.classList.remove('hidden');
+        }
+
+        // =============================================
+        // LOGIC SUSUN KATA JUMBO (GAME 3 - SCRAMBLE)
+        // =============================================
+        const scrambleHintEl = document.getElementById('scramble-hint');
+        const scrambleLettersEl = document.getElementById('scramble-letters');
+        const scrambleAnswerDisplay = document.getElementById('scramble-answer-display');
+        const scrambleResultBox = document.getElementById('scramble-result-box');
+        const scrambleResultText = document.getElementById('scramble-result-text');
+        const btnScrambleNext = document.getElementById('btn-scramble-next');
+        const scrambleCurrentNum = document.getElementById('scramble-current-num');
+
+        function startScrambleGame() {
+            scrambleIndex = 0;
+            loadScrambleQuestion();
+        }
+
+        function loadScrambleQuestion() {
+            scrambleCurrentAnswer = [];
+            scrambleResultBox.classList.add('hidden');
+            btnScrambleNext.classList.add('hidden');
+
+            const currentData = scrambleData[scrambleIndex];
+            scrambleTargetWord = currentData.word;
+            scrambleHintEl.textContent = currentData.hint;
+            scrambleCurrentNum.textContent = scrambleIndex + 1;
+
+            // Buat Huruf Acak
+            let lettersArray = currentData.word.split('');
+            // Acak urutan huruf (Fisher-Yates shuffle)
+            for (let i = lettersArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [lettersArray[i], lettersArray[j]] = [lettersArray[j], lettersArray[i]];
+            }
+
+            // Pastikan tidak sama persis dengan jawaban aslinya saat diacak
+            if (lettersArray.join('') === currentData.word) {
+                lettersArray.reverse();
+            }
+
+            // Render Huruf yang Bisa Diklik murid
+            scrambleLettersEl.innerHTML = '';
+            lettersArray.forEach((letter, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "bg-white hover:bg-amber-100 border-2 border-amber-200 hover:border-amber-400 text-slate-800 font-extrabold text-xl w-12 h-12 rounded-xl shadow-sm transition-all transform active:scale-95";
+                btn.textContent = letter;
+                btn.addEventListener('click', () => {
+                    // Masukkan huruf ke jawaban sementara
+                    scrambleCurrentAnswer.push(letter);
+                    btn.classList.add('opacity-30', 'pointer-events-none');
+                    renderScrambleAnswer();
+                });
+                scrambleLettersEl.appendChild(btn);
+            });
+
+            renderScrambleAnswer();
+        }
+
+        function renderScrambleAnswer() {
+            scrambleAnswerDisplay.innerHTML = '';
+            scrambleCurrentAnswer.forEach(char => {
+                const span = document.createElement('span');
+                span.className = "bg-amber-100 border border-amber-300 text-amber-800 font-bold px-3 py-1 rounded-lg animate-scaleIn";
+                span.textContent = char;
+                scrambleAnswerDisplay.appendChild(span);
+            });
+        }
+
+        function resetCurrentScramble() {
+            scrambleCurrentAnswer = [];
+            renderScrambleAnswer();
+            // Kembalikan visibilitas huruf acak semula
+            const btns = scrambleLettersEl.querySelectorAll('button');
+            btns.forEach(btn => btn.classList.remove('opacity-30', 'pointer-events-none'));
+        }
+
+        function checkScrambleAnswer() {
+            const userAns = scrambleCurrentAnswer.join('');
+            scrambleResultBox.classList.remove('hidden');
+
+            if (userAns === scrambleTargetWord) {
+                scrambleResultBox.className = "rounded-2xl p-4 border border-emerald-200 bg-emerald-50 text-emerald-800 text-sm font-bold text-center animate-fadeIn max-w-md mx-auto";
+                scrambleResultText.textContent = "🥳 Hebat! Susunan kata kamu 100% Benar!";
+                playSynthBeep(true);
+                btnScrambleNext.classList.remove('hidden');
+            } else {
+                scrambleResultBox.className = "rounded-2xl p-4 border border-rose-250 bg-rose-50 text-rose-800 text-sm font-bold text-center animate-shake max-w-md mx-auto";
+                scrambleResultText.textContent = "❌ Susunan masih kurang tepat. Coba hapus dan susun ulang!";
+                playSynthBeep(false);
+            }
+        }
+
+        // Navigasi ke Kata Berikutnya
+        btnScrambleNext.addEventListener('click', () => {
+            if (scrambleIndex < scrambleData.length - 1) {
+                scrambleIndex++;
+                loadScrambleQuestion();
+            } else {
+                // Semua kata selesai disusun
+                showFinalResults('scramble', scrambleData.length, scrambleData.length);
+            }
+        });
+
+        // =============================================
+        // FINAL REPORT PANEL
+        // =============================================
+        const btnRestart = document.getElementById('btn-restart');
+        const btnShare = document.getElementById('btn-share');
+        let currentReportType = 'quiz';
+
+        btnRestart.addEventListener('click', () => {
+            if (currentReportType === 'quiz') {
+                switchGame('quiz');
+            } else {
+                switchGame('scramble');
+            }
+        });
+
+        btnShare.addEventListener('click', () => {
+            const finalScore = (currentReportType === 'quiz') ? (quizScore * 10) : 100;
+            const labelGame = (currentReportType === 'quiz') ? 'Kuis Alur Cerita' : 'Susun Kata Persahabatan';
+            
+            const shareText = `📝 LAPORAN BERMAIN JUMBO GAME CENTER\n` +
+                              `Sekolah: UPTD SMPN 2 Robatal\n` +
+                              `Game: ${labelGame}\n` +
+                              `Skor Akhir: ${finalScore}/100\n` +
+                              `Status: Siap berteman baik dan menghentikan Bullying! 🤝\n` +
+                              `Creator Credit: Tretan Jamal • 2026`;
+            
+            // Salin manual menggunakan metode iFrame-safe (document.execCommand)
+            const el = document.createElement('textarea');
+            el.value = shareText;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            btnShare.innerHTML = `<i data-lucide="check" class="w-5 h-5"></i><span>Berhasil Disalin!</span>`;
+            lucide.createIcons();
+            setTimeout(() => {
+                btnShare.innerHTML = `<i data-lucide="share-2" class="w-5 h-5"></i><span>Salin Hasil Nilai</span>`;
+                lucide.createIcons();
+            }, 2000);
+        });
+
+        function showFinalResults(type, scoreValue, totalValue) {
+            currentReportType = type;
+            activeGame = 'score';
+
+            gameQuiz.classList.add('hidden');
+            gameScramble.classList.add('hidden');
+            document.getElementById('progress-header').classList.add('hidden');
+            scoreScreen.classList.remove('hidden');
+
+            const scoreCalculated = (scoreValue / totalValue) * 100;
+            document.getElementById('score-final').textContent = scoreCalculated;
+            document.getElementById('score-correct-count').innerHTML = `${scoreValue} <span class="text-sm font-normal text-slate-400">/ ${totalValue}</span>`;
+
+            const badgeContainer = document.getElementById('score-badge-container');
+            const badgeIcon = document.getElementById('score-badge-icon');
+            const greeting = document.getElementById('score-greeting');
+            const message = document.getElementById('score-message');
+
+            if (scoreCalculated === 100) {
+                badgeContainer.className = "inline-flex p-5 rounded-full bg-emerald-100 text-emerald-600 animate-bounce";
+                badgeIcon.setAttribute('data-lucide', 'trophy');
+                greeting.textContent = "Sempurna! Kamu Hebat Sekali!";
+                message.textContent = "Selamat! Semua jawabanmu tepat. Kamu benar-benar menyimak kisah petualangan Don dan teman-temannya di film Jumbo!";
+            } else if (scoreCalculated >= 60) {
+                badgeContainer.className = "inline-flex p-5 rounded-full bg-indigo-100 text-indigo-600";
+                badgeIcon.setAttribute('data-lucide', 'award');
+                greeting.textContent = "Keren! Ingatanmu Mantap!";
+                message.textContent = "Bagus sekali! Kamu memahami jalan cerita persahabatan di film Jumbo dengan sangat baik.";
+            } else {
+                badgeContainer.className = "inline-flex p-5 rounded-full bg-amber-100 text-amber-600";
+                badgeIcon.setAttribute('data-lucide', 'book-open');
+                greeting.textContent = "Ayo Belajar & Coba Lagi!";
+                message.textContent = "Tidak apa-apa! Mari coba mainkan lagi agar kamu bisa lebih memahami alur cerita dan pesan moral film Jumbo.";
+            }
+
+            lucide.createIcons();
+        }
+
+        // Sintesis Efek Suara Bip Sederhana
+        function playSynthBeep(isSuccess) {
+            try {
+                const ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctxAudio.createOscillator();
+                const gain = ctxAudio.createGain();
+                osc.connect(gain);
+                gain.connect(ctxAudio.destination);
+
+                if (isSuccess) {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, ctxAudio.currentTime); // D5
+                    osc.frequency.setValueAtTime(880, ctxAudio.currentTime + 0.08); // A5
+                    gain.gain.setValueAtTime(0.12, ctxAudio.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctxAudio.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(ctxAudio.currentTime + 0.3);
+                } else {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, ctxAudio.currentTime); // A3
+                    osc.frequency.setValueAtTime(146.83, ctxAudio.currentTime + 0.1); // D3
+                    gain.gain.setValueAtTime(0.15, ctxAudio.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctxAudio.currentTime + 0.45);
+                    osc.start();
+                    osc.stop(ctxAudio.currentTime + 0.45);
+                }
+            } catch (e) {
+                // Abaikan kesalahan jika AudioContext diblokir oleh browser murid
+            }
+        }
+    </script>
+</body>
+</html>
